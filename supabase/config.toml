@@ -1,0 +1,31 @@
+project_id = "kxyytqbuvfwinwiounce"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[storage]
+enabled = true
+file_size_limit = "15MiB"
+
+[functions.media-gatekeeper]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/media-gatekeeper/index.ts"
+
+[functions.quote-curator]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/quote-curator/index.ts"
+
+[functions.tv-ota-publisher]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/tv-ota-publisher/index.ts"

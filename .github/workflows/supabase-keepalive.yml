@@ -1,0 +1,23 @@
+name: Supabase Keep-Alive Guard
+
+on:
+  schedule:
+    # Run every 3 days at 02:00 UTC (09:00 WIB) to prevent 7-day free-tier inactivity pause (K-12)
+    - cron: "0 2 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query public.keepalive table
+        run: |
+          BASE_URL="${{ vars.SUPABASE_URL || 'https://kxyytqbuvfwinwiounce.supabase.co' }}"
+          API_KEY="${{ secrets.SUPABASE_PUBLISHABLE_KEY }}"
+          if [ -z "$API_KEY" ]; then
+            echo "Set repository secret SUPABASE_PUBLISHABLE_KEY before running workflow."
+            exit 1
+          fi
+          curl -fsSL "$BASE_URL/rest/v1/keepalive?select=id&limit=1" \
+            -H "apikey: $API_KEY" \
+            -H "Authorization: Bearer $API_KEY"

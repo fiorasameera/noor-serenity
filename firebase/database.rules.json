@@ -1,0 +1,180 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "mosques": {
+      "$m": {
+        ".read": "auth != null && (root.child('members/' + $m + '/' + auth.uid + '/active').val() === true || root.child('deviceBindings/' + auth.uid).val() === $m)",
+        "meta": {
+          "syncVersion": {
+            ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true",
+            ".validate": "newData.isNumber() && newData.val() > (data.exists() ? data.val() : 0)"
+          },
+          "lastUpdated": {
+            ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true",
+            ".validate": "newData.val() === now"
+          }
+        },
+        "config": {
+          "financeDisplay": {
+            ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))"
+          },
+          "$section": {
+            ".write": "auth != null && $section !== 'financeDisplay' && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+          }
+        },
+        "financeSummary": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))"
+        },
+        "$content": {
+          ".write": "auth != null && ($content === 'quotes' || $content === 'runningTexts' || $content === 'fridayOfficers' || $content === 'mediaItems' || $content === 'aiQuoteSchedule') && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+        }
+      }
+    },
+    "financeLedger": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))",
+        ".indexOn": ["date"],
+        "$tx": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))",
+          ".validate": "!newData.exists() || (newData.child('amount').isNumber() && newData.child('amount').val() > 0 && newData.child('amount').val() % 1 === 0 && newData.child('type').val().matches(/^(IN|OUT)$/) && newData.child('date').val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))"
+        }
+      }
+    },
+    "financeClosings": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))",
+        ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))"
+      }
+    },
+    "aiQuoteMeta": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))",
+        ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+      }
+    },
+    "members": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "(auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')) || (!data.exists() && auth != null && auth.uid === $uid && auth.token.email_verified === true && auth.token.email != null && root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')).exists() && newData.child('active').val() === true && newData.child('role').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/role').val() && newData.child('email').isString() && newData.child('email').val().toLowerCase() === auth.token.email.toLowerCase() && (root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions').exists() ? (newData.child('permissions/signage').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions/signage').val() && newData.child('permissions/kas').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions/kas').val() && newData.child('permissions/web_public').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions/web_public').val() && newData.child('permissions/aset').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions/aset').val() && newData.child('permissions/administrasi').val() === root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') + '/permissions/administrasi').val()) : !newData.child('permissions').exists()))",
+          ".validate": "!newData.exists() || (newData.child('role').val().matches(/^(superadmin|manager|treasurer|content_admin|custom)$/) && newData.child('active').isBoolean() && newData.child('email').isString() && (!newData.child('permissions').exists() || (newData.child('permissions/signage').isBoolean() && newData.child('permissions/kas').isBoolean() && newData.child('permissions/web_public').isBoolean() && newData.child('permissions/aset').isBoolean() && newData.child('permissions/administrasi').isBoolean())))"
+        }
+      }
+    },
+    "userMemberships": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$m": {
+          ".write": "(auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')) || (auth != null && auth.uid === $uid && (!newData.exists() || root.child('members/' + $m + '/' + $uid + '/active').val() === true || (auth.token.email_verified === true && auth.token.email != null && root.child('invites/' + $m + '/' + auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',')).exists())))"
+        }
+      }
+    },
+    "invites": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')",
+        "$emailKey": {
+          ".read": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') === $emailKey",
+          ".write": "(auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')) || (!newData.exists() && auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') === $emailKey)",
+          ".validate": "!newData.exists() || (newData.child('role').val().matches(/^(superadmin|manager|treasurer|content_admin|custom)$/) && newData.child('email').isString() && newData.child('email').val().toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') === $emailKey)"
+        }
+      }
+    },
+    "userInvites": {
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') === $emailKey",
+        "$m": {
+          ".write": "(auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')) || (!newData.exists() && auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email.toLowerCase().replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',').replace('.', ',') === $emailKey)",
+          ".validate": "!newData.exists() || newData.child('role').val().matches(/^(superadmin|manager|treasurer|content_admin|custom)$/)"
+        }
+      }
+    },
+    "deviceBindings": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((newData.exists() && newData.isString() && root.child('members/' + newData.val() + '/' + auth.uid + '/active').val() === true && (root.child('members/' + newData.val() + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + newData.val() + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + newData.val() + '/' + auth.uid + '/role').val() === 'superadmin')) || (!newData.exists() && data.isString() && root.child('members/' + data.val() + '/' + auth.uid + '/active').val() === true && (root.child('members/' + data.val() + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + data.val() + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + data.val() + '/' + auth.uid + '/role').val() === 'superadmin')))"
+      }
+    },
+    "mosqueDevices": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true",
+        "$uid": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')"
+        }
+      }
+    },
+    "pairingCodes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (((!data.exists() || (data.child('createdAt').isNumber() && data.child('createdAt').val() + 600000 < now)) && newData.child('uid').val() === auth.uid) || (!newData.exists() && (data.child('uid').val() === auth.uid || auth.token.email != null)))",
+        ".validate": "!newData.exists() || ($code.matches(/^[0-9]{6}$/) && newData.child('uid').isString() && newData.child('uid').val() === auth.uid && newData.child('createdAt').val() === now)"
+      }
+    },
+    "deviceSecrets": {
+      "$m": {
+        ".read": "auth != null && (root.child('deviceBindings/' + auth.uid).val() === $m || (root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')))",
+        ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')"
+      }
+    },
+    "deviceHealth": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true",
+        "$uid": {
+          ".write": "auth != null && ((auth.uid === $uid && root.child('deviceBindings/' + auth.uid).val() === $m) || (!newData.exists() && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/administrasi').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val() === 'superadmin')))"
+        }
+      }
+    },
+    "publicSites": {
+      "$m": {
+        ".read": true,
+        "profile": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+        },
+        "fridayOfficers": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/signage').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+        },
+        "cms": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/web_public').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin)$/))"
+        },
+        "financePublic": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))"
+        },
+        "cmsFinance": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/kas').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|treasurer)$/))"
+        },
+        "cmsAssets": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/aset').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin|treasurer)$/))"
+        },
+        "updatedAt": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true"
+        }
+      }
+    },
+    "assetsInventory": {
+      "$m": {
+        ".read": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/aset').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin|treasurer)$/))",
+        "meta": {
+          ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/aset').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin|treasurer)$/))",
+          "nextSequence": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"
+          }
+        },
+        "items": {
+          ".indexOn": ["groupCode", "condition", "assetNumber"],
+          "$assetId": {
+            ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/aset').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin|treasurer)$/))",
+            ".validate": "!newData.exists() || (newData.child('assetNumber').isString() && newData.child('assetNumber').val().matches(/^[0-9]{8}$/) && newData.child('groupCode').val().matches(/^(10|20|30|40|50|60|70|80|90)$/) && newData.child('quantity').isNumber() && newData.child('quantity').val() >= 0 && newData.child('quantity').val() % 1 === 0 && newData.child('acquisitionPricePerUnit').isNumber() && newData.child('acquisitionPricePerUnit').val() >= 0 && newData.child('statusCategory').val().matches(/^(INVENTORY|HABIS_PAKAI)$/) && newData.child('condition').val().matches(/^(BAIK|PERLU_PERAWATAN|PERLU_PERBAIKAN|RUSAK|MUSNAH_HILANG)$/) && newData.child('procurementSource').val().matches(/^(KAS|WAKAF|HIBAH|LAINNYA)$/))"
+          }
+        },
+        "actions3p": {
+          ".indexOn": ["assetId", "date"],
+          "$actionId": {
+            ".write": "auth != null && root.child('members/' + $m + '/' + auth.uid + '/active').val() === true && (root.child('members/' + $m + '/' + auth.uid + '/permissions').exists() ? root.child('members/' + $m + '/' + auth.uid + '/permissions/aset').val() === true : root.child('members/' + $m + '/' + auth.uid + '/role').val().matches(/^(superadmin|manager|content_admin|treasurer)$/))",
+            ".validate": "!newData.exists() || (newData.child('actionType').val().matches(/^(PERAWATAN|PERBAIKAN|PENGHAPUSAN)$/) && newData.child('date').val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))"
+          }
+        }
+      }
+    }
+  }
+}

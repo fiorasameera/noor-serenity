@@ -1,0 +1,9 @@
+{
+    "versionCode":  4,
+    "versionName":  "1.2.0",
+    "apkUrl":  "https://kxyytqbuvfwinwiounce.supabase.co/storage/v1/object/public/tv-updates/masjid-signage-v1.2.0.apk",
+    "sha256":  "016843898ac47bae863badcc460ef48f66a25109e7003d6ab07e9db2223bfb76",
+    "sizeBytes":  5073629,
+    "releasedAt":  "2026-12-04T18:21:40.4695821+07:00",
+    "changelog":  "Pilihan resolusi tampilan khusus aplikasi signage (1080p, 720p, 360p \u0026 rekomendasi TV) di menu Sistem TV \u0026 Aplikasi."
+}

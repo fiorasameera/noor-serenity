@@ -1,0 +1,66 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Android / Gradle
+android-tv/.gradle/
+android-tv/build/
+android-tv/**/build/
+android-tv/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+output-metadata.json
+
+# Node / Web Portal / Firebase Scripts
+node_modules/
+web-portal/node_modules/
+web-portal/dist/
+web-portal/dev-dist/
+web-portal/playwright-report/
+web-portal/test-results/
+web-public/node_modules/
+web-public/.next/
+web-public/out/
+web-public/tsconfig.tsbuildinfo
+firebase/node_modules/
+firebase/hosting-dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+android-tv/keystore.properties
+*.jks
+*.keystore
+service-account*.json
+*firebase-adminsdk*.json
+firebase-debug.log
+database-debug.log
+ui-debug.log
+
+# Supabase temp
+supabase/.branches
+supabase/.temp
+
+# Soak test logs
+tools/soak/logs/
+
+# Local workspace notes, generated previews, and archived snapshots
+/.agents/
+/backups/
+/scratch/
+/project-context/
+web-public/plan.md
+*.tsbuildinfo
